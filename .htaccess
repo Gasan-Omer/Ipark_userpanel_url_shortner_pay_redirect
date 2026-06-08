@@ -1,0 +1,17 @@
+# pay.ipark-ksa.com — route every short link to the redirect handler.
+
+RewriteEngine On
+
+# 1) Let AutoSSL / ACME validation through untouched (keeps HTTPS cert renewals working).
+RewriteRule ^\.well-known/ - [L]
+
+# 2) Serve real files/dirs as-is (favicon, assets, redirect.php itself).
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 3) Everything else (the /{code} short links) -> redirect.php, query string preserved.
+RewriteRule ^(.*)$ redirect.php [L,QSA]
+
+# Don't leak directory listings.
+Options -Indexes
