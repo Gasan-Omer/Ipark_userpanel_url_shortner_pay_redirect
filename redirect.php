@@ -18,7 +18,7 @@
 declare(strict_types=1);
 
 // ---- Config -----------------------------------------------------------------
-const SHORTENER_BASE = 'http://185.44.66.76:5000'; // .NET UrlShortener (GET /{code} -> 302)
+const SHORTENER_BASE = 'https://api.ipark-ksa.com:4433'; // .NET UrlShortener (GET /{code} -> 302)
 const ALLOWED_HOST_SUFFIX = 'ipark-ksa.com';       // only ever redirect within IPark
 const RESOLVE_TIMEOUT = 5;                          // seconds, total
 const RESOLVE_CONNECT_TIMEOUT = 3;                  // seconds, connect
